@@ -52,7 +52,13 @@ namespace Jellyfin.Api.Controllers
                     Id = w.Id,
                     Name = w.Name,
                     UserId = w.UserId,
-                    IsFinished = isFinished
+                    IsFinished = isFinished,
+                    Items = w.Items?.Select(i => new WatchlistItemDto
+                    {
+                        Id = i.Id,
+                        MediaItemId = i.MediaItemId,
+                        Order = i.Order
+                    }).OrderBy(i => i.Order).ToList() ?? new List<WatchlistItemDto>()
                 });
             }
 
@@ -84,7 +90,13 @@ namespace Jellyfin.Api.Controllers
                 Id = watchlist.Id,
                 Name = watchlist.Name,
                 UserId = watchlist.UserId,
-                IsFinished = isFinished
+                IsFinished = isFinished,
+                Items = watchlist.Items?.Select(i => new WatchlistItemDto
+                {
+                    Id = i.Id,
+                    MediaItemId = i.MediaItemId,
+                    Order = i.Order
+                }).OrderBy(i => i.Order).ToList() ?? new List<WatchlistItemDto>()
             });
         }
 
@@ -106,7 +118,8 @@ namespace Jellyfin.Api.Controllers
                 Id = watchlist.Id,
                 Name = watchlist.Name,
                 UserId = watchlist.UserId,
-                IsFinished = false
+                IsFinished = false,
+                Items = new List<WatchlistItemDto>()
             });
         }
 
@@ -183,7 +196,13 @@ namespace Jellyfin.Api.Controllers
                 Id = copiedWatchlist.Id,
                 Name = copiedWatchlist.Name,
                 UserId = copiedWatchlist.UserId,
-                IsFinished = false
+                IsFinished = false,
+                Items = copiedWatchlist.Items?.Select(i => new WatchlistItemDto
+                {
+                    Id = i.Id,
+                    MediaItemId = i.MediaItemId,
+                    Order = i.Order
+                }).OrderBy(i => i.Order).ToList() ?? new List<WatchlistItemDto>()
             });
         }
     }

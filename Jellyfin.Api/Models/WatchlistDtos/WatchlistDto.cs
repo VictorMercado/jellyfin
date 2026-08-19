@@ -1,5 +1,5 @@
 using System;
-using System.ComponentModel.DataAnnotations;
+using System.Collections.Generic;
 
 namespace Jellyfin.Api.Models.WatchlistDtos
 {
@@ -27,5 +27,10 @@ namespace Jellyfin.Api.Models.WatchlistDtos
         /// Gets or sets a value indicating whether the watchlist is fully finished.
         /// </summary>
         public bool IsFinished { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of items in the watchlist.
+        /// </summary>
+        public List<WatchlistItemDto> Items { get; set; } = new List<WatchlistItemDto>();
     }
 }
