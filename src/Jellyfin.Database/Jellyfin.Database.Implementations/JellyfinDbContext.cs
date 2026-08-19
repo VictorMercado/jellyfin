@@ -173,6 +173,16 @@ public class JellyfinDbContext(DbContextOptions<JellyfinDbContext> options, ILog
     /// </summary>
     public DbSet<KeyframeData> KeyframeData => Set<KeyframeData>();
 
+    /// <summary>
+    /// Gets the <see cref="DbSet{TEntity}"/> containing watchlists.
+    /// </summary>
+    public DbSet<Jellyfin.Database.Implementations.Entities.Watchlists.Watchlist> Watchlists => Set<Jellyfin.Database.Implementations.Entities.Watchlists.Watchlist>();
+
+    /// <summary>
+    /// Gets the <see cref="DbSet{TEntity}"/> containing watchlist items.
+    /// </summary>
+    public DbSet<Jellyfin.Database.Implementations.Entities.Watchlists.WatchlistItem> WatchlistItems => Set<Jellyfin.Database.Implementations.Entities.Watchlists.WatchlistItem>();
+
     /*public DbSet<Artwork> Artwork => Set<Artwork>();
 
     public DbSet<Book> Books => Set<Book>();

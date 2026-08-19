@@ -122,6 +122,7 @@ public static class ServiceCollectionExtensions
         }
 
         serviceCollection.AddSingleton<IJellyfinDatabaseProvider>(providerFactory!);
+        serviceCollection.AddScoped<Jellyfin.Database.Implementations.Interfaces.IWatchlistManager, Jellyfin.Database.Implementations.Services.WatchlistManager>();
 
         switch (efCoreConfiguration.LockingBehavior)
         {
